@@ -1,0 +1,147 @@
+{
+  "dxt_version": "0.2",
+  "name": "carro-inventor",
+  "display_name": "Carro Inventor",
+  "version": "1.0.0",
+  "description": "Controla Autodesk Inventor 2027 por COM desde Claude.",
+  "long_description": "Servidor MCP que maneja Autodesk Inventor (2025-2027) via pywin32 sobre la API COM. Sketches, extrusiones, revoluciones, redondeos, taladros, patrones circulares, parametros, exportacion (STL/STEP) y capturas de pantalla. Todo en milimetros y grados.",
+  "author": {
+    "name": "Leonardo Iturriaga"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "${HOME}\\AppData\\Local\\carro-inventor-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${__dirname}/src/server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "inv_status",
+      "description": "Conexion con Inventor y documentos abiertos"
+    },
+    {
+      "name": "inv_new_part",
+      "description": "Crea una pieza nueva (.ipt)"
+    },
+    {
+      "name": "inv_open",
+      "description": "Abre un documento por ruta"
+    },
+    {
+      "name": "inv_save",
+      "description": "Guarda o guarda-como el documento activo"
+    },
+    {
+      "name": "inv_export",
+      "description": "Exporta copia: STL, STEP, IGES, SAT, OBJ, DWG, PDF"
+    },
+    {
+      "name": "inv_screenshot",
+      "description": "Captura la vista activa a PNG"
+    },
+    {
+      "name": "inv_parameters",
+      "description": "Lista parametros de la pieza"
+    },
+    {
+      "name": "inv_set_parameter",
+      "description": "Cambia la expresion de un parametro"
+    },
+    {
+      "name": "inv_add_parameter",
+      "description": "Crea un parametro de usuario"
+    },
+    {
+      "name": "inv_sketch",
+      "description": "Crea un sketch con geometria (rect, circulo, arco, polilinea, spline, puntos)"
+    },
+    {
+      "name": "inv_list_sketches",
+      "description": "Lista los sketches"
+    },
+    {
+      "name": "inv_extrude",
+      "description": "Extruye un perfil"
+    },
+    {
+      "name": "inv_revolve",
+      "description": "Revoluciona un perfil sobre un eje"
+    },
+    {
+      "name": "inv_list_edges",
+      "description": "Lista aristas con indice y punto medio"
+    },
+    {
+      "name": "inv_fillet",
+      "description": "Redondeo de aristas"
+    },
+    {
+      "name": "inv_chamfer",
+      "description": "Chaflan de aristas"
+    },
+    {
+      "name": "inv_hole",
+      "description": "Taladros en los puntos de un sketch"
+    },
+    {
+      "name": "inv_pattern_circular",
+      "description": "Patron circular de una feature"
+    },
+    {
+      "name": "inv_list_features",
+      "description": "Arbol de features"
+    },
+    {
+      "name": "inv_delete_feature",
+      "description": "Borra una feature por nombre"
+    },
+    {
+      "name": "inv_mass_properties",
+      "description": "Volumen, masa, area, centro de masa"
+    },
+    {
+      "name": "inv_update",
+      "description": "Fuerza el recalculo"
+    },
+    {
+      "name": "inv_new_assembly",
+      "description": "Crea un ensamble nuevo (.iam) y lo activa"
+    },
+    {
+      "name": "inv_place",
+      "description": "Coloca una pieza o subensamble en el ensamble activo con posicion y rotacion"
+    },
+    {
+      "name": "inv_constrain_mate",
+      "description": "Restriccion mate/flush entre entidades de dos ocurrencias"
+    },
+    {
+      "name": "inv_execute",
+      "description": "Escotilla: Python crudo contra la API COM"
+    }
+  ],
+  "keywords": [
+    "inventor",
+    "autodesk",
+    "cad",
+    "com",
+    "parametrico"
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.10.0"
+    }
+  }
+}
